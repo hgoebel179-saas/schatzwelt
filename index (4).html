@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffcf5">
+  <title>Kleine Schatzwelt</title>
+  <style>
+    :root {
+      --cream: #fffcf5;
+      --pink: #fce9e9;
+      --pink-strong: #efcfd1;
+      --vanilla: #fff3c9;
+      --rose: #a66f79;
+      --rose-dark: #865b65;
+      --ink: #705b58;
+      --muted: #927d77;
+      --white: #ffffff;
+      --line: #f0e2dc;
+      --shadow: 0 10px 28px rgba(166, 111, 121, .10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(252,233,233,.55), transparent 25rem),
+        radial-gradient(circle at 95% 15%, rgba(255,243,201,.7), transparent 27rem),
+        var(--cream);
+      min-height: 100vh;
+    }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 60px; }
+    header { text-align: center; padding: 22px 12px 30px; }
+    .sparkle { color: #d7ad72; font-size: 23px; letter-spacing: 12px; }
+    h1 { margin: 8px 0 7px; color: var(--rose); font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 500; }
+    .subtitle { margin: 0; color: #b18b70; font-family: Arial, sans-serif; font-size: .96rem; letter-spacing: .07em; }
+    .intro {
+      max-width: 760px; margin: 0 auto 25px; padding: 22px 26px;
+      background: var(--pink); border: 1px solid #f4dddd; border-radius: 22px;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .intro h2 { margin: 0 0 8px; color: var(--rose); font-size: 1.55rem; font-weight: 500; }
+    .intro p { margin: 0; line-height: 1.6; font-family: Arial, sans-serif; }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 0 auto 25px; }
+    .tab {
+      border: 1px solid var(--line); border-radius: 999px; padding: 12px 24px;
+      background: var(--vanilla); color: #96784c; font: 600 1rem Arial, sans-serif;
+      cursor: pointer; transition: transform .15s, box-shadow .15s;
+    }
+    .tab:nth-child(2) { background: var(--pink); color: var(--rose); }
+    .tab:hover, .tab.active { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--pink-strong); }
+    .tab.active { outline: 2px solid rgba(166,111,121,.15); }
+    .panel {
+      background: rgba(255,255,255,.82); border: 1px solid var(--line);
+      border-radius: 22px; padding: clamp(18px, 3vw, 28px); box-shadow: var(--shadow);
+    }
+    .panel h2 { color: var(--rose); font-weight: 500; margin: 0 0 18px; font-size: 1.6rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font: 600 .9rem Arial, sans-serif; color: var(--rose-dark); margin-bottom: 7px; }
+    input, select {
+      width: 100%; padding: 13px 14px; border: 1px solid #eadbd6; border-radius: 12px;
+      background: #fffdfa; color: var(--ink); font: 1rem Arial, sans-serif;
+    }
+    input:focus, select:focus { outline: 3px solid rgba(255,243,201,.95); border-color: #dfc28b; }
+    .full { grid-column: 1 / -1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button.action {
+      border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer;
+      background: var(--pink); color: var(--rose-dark); font: 600 .95rem Arial, sans-serif;
+    }
+    button.action.primary { background: var(--vanilla); color: #80683f; }
+    button.action:hover { filter: brightness(.98); transform: translateY(-1px); }
+    .hint { color: var(--muted); font: .85rem/1.5 Arial, sans-serif; margin: 13px 0 0; }
+    .list-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 30px 2px 14px; }
+    .list-head h2 { margin:0; color:var(--rose); font-size:1.55rem; font-weight:500; }
+    .count { background:var(--vanilla); color:#96784c; border-radius:999px; padding:6px 12px; font: .85rem Arial,sans-serif; }
+    .items { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+    .item {
+      background: var(--white); border:1px solid var(--line); border-radius:18px; padding:18px;
+      box-shadow: 0 5px 18px rgba(166,111,121,.07); overflow-wrap:anywhere;
+    }
+    .item .category { display:inline-block; padding:5px 10px; border-radius:999px; background:var(--pink); color:var(--rose); font: .78rem Arial,sans-serif; }
+    .item h3 { margin:12px 0 13px; color:var(--ink); font-size:1.2rem; font-weight:500; }
+    .item a { color:#a66f79; font: .92rem Arial,sans-serif; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .item-actions { display:flex; gap:8px; margin-top:15px; }
+    .item-actions button { border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--cream); color:var(--rose-dark); cursor:pointer; }
+    .empty { padding:28px; text-align:center; border:1px dashed #e8d5cf; border-radius:18px; color:var(--muted); font: .95rem/1.6 Arial,sans-serif; background:rgba(255,255,255,.55); }
+    footer { text-align:center; color:#b39b8d; font: .82rem Arial,sans-serif; margin-top:35px; }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 22px, 1050px); padding-top:20px; }
+      .form-grid { grid-template-columns:1fr; }
+      .full { grid-column:auto; }
+      .tab { flex:1 1 28%; padding:11px 12px; }
+      .intro { padding:19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="sparkle" aria-hidden="true">✧ ✦ ✧</div>
+      <h1>Kleine Schatzwelt</h1>
+      <p class="subtitle">Bücher · Musik · Kostenlose Überraschungen</p>
+    </header>
+
+    <section class="intro">
+      <h2>Willkommen in meiner kleinen Schatzwelt!</h2>
+      <p>Hier warten schöne Bücher, Musik und kleine Überraschungen darauf, entdeckt zu werden.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Kategorien">
+      <button class="tab active" data-category="Bücher">Bücher</button>
+      <button class="tab" data-category="Musik">Musik</button>
+      <button class="tab" data-category="Kostenlos">Kostenlos</button>
+    </nav>
+
+    <section class="panel" id="login-panel" hidden style="margin-bottom:25px">
+      <h2>Admin-Anmeldung</h2>
+      <form id="login-form">
+        <div class="form-grid">
+          <div><label for="email">E-Mail</label><input id="email" type="email" required autocomplete="username"></div>
+          <div><label for="password">Passwort</label><input id="password" type="password" required autocomplete="current-password"></div>
+        </div>
+        <div class="actions"><button class="action primary" type="submit">Anmelden</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="admin-panel" hidden>
+      <h2 id="form-heading">Neuen Schatz hinzufügen</h2>
+      <form id="entry-form">
+        <div class="form-grid">
+          <div>
+            <label for="entry-title">Titel</label>
+            <input id="entry-title" type="text" placeholder="z. B. Mein Lieblingsbuch" required maxlength="120">
+          </div>
+          <div>
+            <label for="entry-category">Kategorie</label>
+            <select id="entry-category">
+              <option>Bücher</option><option>Musik</option><option>Kostenlos</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="entry-link">Link (mit https://)</label>
+            <input id="entry-link" type="url" placeholder="https://beispiel.de" required>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="action primary" type="submit" id="save-button">Schatz hinzufügen</button>
+          <button class="action" type="button" id="cancel-button" hidden>Abbrechen</button>
+        </div>
+        <p class="hint">Deine Einträge sind für alle Besucher sichtbar.</p>
+        <div class="actions"><button class="action" type="button" id="logout">Abmelden</button></div>
+      </form>
+    </section>
+
+    <div class="list-head">
+      <h2 id="list-title">Bücher</h2>
+      <span class="count" id="item-count">0 Einträge</span>
+    </div>
+    <section class="items" id="items" aria-live="polite"></section>
+    <details class="panel" style="margin-top:18px;font:.9rem/1.6 Arial,sans-serif;text-align:left">
+      <summary style="cursor:pointer;color:var(--rose)">Impressum</summary>
+      <p>Angaben gemäß § 5 DDG<br>Heike Göbel<br>Saarbrücker Str. 31<br>66333 Völklingen<br>Deutschland</p>
+      <p>E-Mail: heikec.goebel@yahoo.com</p>
+    </details>
+    <details class="panel" style="margin-top:18px;font:.9rem/1.6 Arial,sans-serif;text-align:left">
+      <summary style="cursor:pointer;color:var(--rose)">Datenschutzerklärung</summary>
+      <p><b>Verantwortlich</b> ist die im Impressum genannte Person.</p>
+      <p><b>Hosting:</b> Diese Seite wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technische Daten wie die IP-Adresse, um die Seite auszuliefern und zu schützen.</p>
+      <p><b>Datenbank und Anmeldung:</b> Die Einträge werden über Supabase geladen. Dabei werden IP-Adresse und technische Verbindungsdaten verarbeitet. Die Anmeldung ist nur für die Betreiberin oder den Betreiber vorgesehen; dafür werden E-Mail-Adresse und Anmeldedaten verarbeitet und die Sitzung im Browser gespeichert.</p>
+      <p><b>Programmbibliothek:</b> Ein Skript wird vom Dienst jsDelivr geladen. Dabei wird die IP-Adresse an dessen Server übertragen.</p>
+      <p><b>Rechtsgrundlage</b> ist das berechtigte Interesse an einem sicheren und funktionierenden Angebot (Art. 6 Abs. 1 lit. f DSGVO). Bei diesen Diensten können Daten in Länder außerhalb der EU, insbesondere in die USA, gelangen. Daten werden nur so lange gespeichert, wie es für diese Zwecke nötig ist.</p>
+      <p><b>Externe Links:</b> Für verlinkte Seiten gelten deren Datenschutzregeln.</p>
+      <p><b>Deine Rechte:</b> Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Du kannst dich außerdem bei einer Datenschutzaufsicht beschweren, zum Beispiel beim Unabhängigen Datenschutzzentrum Saarland.</p>
+    </details>
+    <footer>Mit Liebe gestaltet · Kleine Schatzwelt · <a href="#" id="admin-link" style="color:inherit">Admin</a></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    const db = supabase.createClient('https://aoexcmfoxljzibpzlhva.supabase.co', 'sb_publishable_NE8dOGPcZNV91JauQbXTSg_-_gennNX');
+    const $ = id => document.getElementById(id);
+    let entries = [], activeCategory = 'Bücher', editingId = null, isAdmin = false;
+
+    function el(tag, text, cls) {
+      const e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function button(text, action) {
+      const b = el('button', text);
+      b.type = 'button';
+      b.addEventListener('click', action);
+      return b;
+    }
+    function render() {
+      $('list-title').textContent = activeCategory;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.category === activeCategory));
+      const visible = entries.filter(e => e.category === activeCategory);
+      $('item-count').textContent = visible.length + (visible.length === 1 ? ' Eintrag' : ' Einträge');
+      $('items').innerHTML = '';
+      if (!visible.length) $('items').appendChild(el('div', 'Hier gibt es noch keine Einträge. Schau bald wieder vorbei!', 'empty'));
+      visible.forEach(entry => {
+        const card = el('article', '', 'item');
+        const link = el('a', 'Jetzt entdecken ↗');
+        link.href = /^https?:\/\//i.test(entry.url) ? entry.url : '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        card.append(el('span', entry.category, 'category'), el('h3', entry.title), link);
+        if (isAdmin) {
+          const actions = el('div', '', 'item-actions');
+          actions.append(button('Bearbeiten', () => beginEdit(entry)), button('Löschen', () => deleteEntry(entry.id)));
+          card.append(actions);
+        }
+        $('items').appendChild(card);
+      });
+    }
+    async function load() {
+      const { data, error } = await db.from('schaetze').select('*').order('created_at');
+      if (error) { $('items').textContent = 'Die Einträge konnten nicht geladen werden.'; console.error(error); return; }
+      entries = data;
+      render();
+    }
+    function resetForm() {
+      $('entry-form').reset();
+      editingId = null;
+      $('form-heading').textContent = 'Neuen Schatz hinzufügen';
+      $('save-button').textContent = 'Schatz hinzufügen';
+      $('cancel-button').hidden = true;
+    }
+    function beginEdit(entry) {
+      editingId = entry.id;
+      $('entry-title').value = entry.title;
+      $('entry-category').value = entry.category;
+      $('entry-link').value = entry.url;
+      $('form-heading').textContent = 'Schatz bearbeiten';
+      $('save-button').textContent = 'Änderungen speichern';
+      $('cancel-button').hidden = false;
+      $('admin-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+    async function deleteEntry(id) {
+      if (!confirm('Möchtest du diesen Eintrag wirklich löschen?')) return;
+      const { error } = await db.from('schaetze').delete().eq('id', id);
+      if (error) alert('Löschen fehlgeschlagen: ' + error.message);
+      load();
+    }
+    $('entry-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const entry = { title: $('entry-title').value.trim(), category: $('entry-category').value, url: $('entry-link').value.trim() };
+      if (!entry.title || !/^https?:\/\//i.test(entry.url)) { alert('Bitte Titel und einen Link mit https:// eingeben.'); return; }
+      const table = db.from('schaetze');
+      const { error } = await (editingId ? table.update(entry).eq('id', editingId) : table.insert(entry));
+      if (error) { alert('Speichern fehlgeschlagen: ' + error.message); return; }
+      activeCategory = entry.category;
+      resetForm();
+      load();
+    });
+    $('cancel-button').addEventListener('click', resetForm);
+    $('admin-link').addEventListener('click', event => {
+      event.preventDefault();
+      if (!isAdmin) $('login-panel').hidden = !$('login-panel').hidden;
+      (isAdmin ? $('admin-panel') : $('login-panel')).scrollIntoView({ behavior: 'smooth' });
+    });
+    $('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
+      if (error) alert('Anmeldung fehlgeschlagen.');
+      else $('login-form').reset();
+    });
+    $('logout').addEventListener('click', () => db.auth.signOut());
+    db.auth.onAuthStateChange((event, session) => {
+      isAdmin = !!session;
+      $('admin-panel').hidden = !isAdmin;
+      if (isAdmin) $('login-panel').hidden = true;
+      render();
+    });
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { activeCategory = t.dataset.category; render(); }));
+    load();
+  </script>
+</body>
+</html>
